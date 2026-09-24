@@ -50,7 +50,7 @@ import { environment } from '../environments/environment';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { SeoService } from './services/seo.service';
+import { SeoService } from './services/seo.service-new';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);

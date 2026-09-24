@@ -7,7 +7,7 @@ import { filter } from 'rxjs/operators';
 import { GlobalSettingsService } from './services/global-settings.service';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { SeoService } from './services/seo.service';
+import { SeoService } from './services/seo.service-new';
 import { SEO_ROUTES, SEO_ROUTES_LANG } from './country-seo.config';
 import { environment } from '../environments/environment';
 @Component({

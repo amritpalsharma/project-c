@@ -17,7 +17,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ssrDebug } from '../../../services/ssr-debug';
-
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-talent',
@@ -70,8 +70,8 @@ export class TalentComponent {
 
   countryPrice: number = 0;
   countryYearlyPrice: number = 0;
-  isUserLoggedIn:any;
-  LoggedInUserPlansLink:any;
+  isUserLoggedIn: any;
+  LoggedInUserPlansLink: any;
 
   advertisemnet_new_base_url: any = '';
 
@@ -94,7 +94,7 @@ export class TalentComponent {
     private webPages: WebPages,
     private globalSettings: GlobalSettingsService,
     private metaService: Meta,
-    private title: Title,
+    private titleService: Title,
     private authService: AuthService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
@@ -222,11 +222,77 @@ export class TalentComponent {
           content: res.data.pageData.meta_title
         });
 
+        this.metaService.updateTag({
+          property: 'twitter:title',
+          content: res.data.pageData.meta_title
+        });
+
 
         this.metaService.updateTag({
           property: 'og:description',
           content: res.data.pageData.meta_description
         });
+
+        const metaTitle = res.data.pageData.meta_title;
+        const metaDescription = res.data.pageData.meta_description;
+
+        this.titleService.setTitle(metaTitle);
+
+        this.metaService.updateTag({
+          name: 'description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          property: 'og:title',
+          content: metaTitle
+        });
+
+        this.metaService.updateTag({
+          property: 'og:description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          property: 'og:type',
+          content: 'website'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:site_name',
+          content: 'SoccerYou'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:url',
+          content: environment.currentDomain + '/ueber-uns/'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:image',
+          content: environment.currentDomain + '/assets/images/soccerYoushare.png'
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:card',
+          content: 'summary_large_image'
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:title',
+          content: metaTitle
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:image',
+          content: environment.currentDomain + '/assets/images/soccerYoushare.png'
+        });
+
         /* ### Meta Tags ### */
         this.pageData = res.data.pageData;
         // this.updateSeo(this.pageData);

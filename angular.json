@@ -31,10 +31,6 @@
             "ssr": {
               "entry": "server.ts"
             },
-            "prerender": {
-              "routesFile": "routes.txt",
-              "discoverRoutes": false  
-            },
             "polyfills": [
               "zone.js"
             ],
@@ -70,18 +66,11 @@
           },
           "configurations": {
             "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "2.5mb",
-                  "maximumError": "3mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2mb",
-                  "maximumError": "2mb"
-                }
-              ],
+              "server": "src/main.server.ts",
+              "prerender": {
+                "routesFile": "routes.txt",
+                "discoverRoutes": false
+              },
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
             },

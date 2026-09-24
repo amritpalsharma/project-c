@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { WebPages } from '../../../services/webpages.service';
 import { GlobalSettingsService } from '../../../services/global-settings.service';
 import { Subject, takeUntil } from 'rxjs';
-import { SeoService } from '../../../services/seo.service';
+import { SeoService } from '../../../services/seo.service-new';
 import { Title, Meta } from '@angular/platform-browser';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ssrDebug } from '../../../services/ssr-debug';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-about',
@@ -192,10 +193,75 @@ export class AboutComponent {
           content: res.data.pageData.meta_title
         });
 
+        this.metaService.updateTag({
+          property: 'twitter:title',
+          content: res.data.pageData.meta_title
+        });
+
 
         this.metaService.updateTag({
           property: 'og:description',
           content: res.data.pageData.meta_description
+        });
+
+        const metaTitle = res.data.pageData.meta_title;
+        const metaDescription = res.data.pageData.meta_description;
+
+        this.titleService.setTitle(metaTitle);
+
+        this.metaService.updateTag({
+          name: 'description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          property: 'og:title',
+          content: metaTitle
+        });
+
+        this.metaService.updateTag({
+          property: 'og:description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          property: 'og:type',
+          content: 'website'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:site_name',
+          content: 'SoccerYou'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:url',
+          content: environment.currentDomain + '/ueber-uns/'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:image',
+          content: environment.currentDomain + '/assets/images/soccerYoushare.png'
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:card',
+          content: 'summary_large_image'
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:title',
+          content: metaTitle
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:image',
+          content: environment.currentDomain + '/assets/images/soccerYoushare.png'
         });
 
 

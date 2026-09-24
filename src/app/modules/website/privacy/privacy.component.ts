@@ -6,6 +6,7 @@ import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ssrDebug } from '../../../services/ssr-debug';
 import { Title, Meta } from '@angular/platform-browser';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-privacy',
@@ -33,6 +34,7 @@ export class PrivacyComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private browserService: BrowserService,
     private metaService: Meta,
+    private titleService: Title,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     ssrDebug(this.platformId, 'PrivacyComponent');
@@ -114,11 +116,77 @@ export class PrivacyComponent implements OnInit {
           content: res.data.pageData.meta_title
         });
 
+        this.metaService.updateTag({
+          property: 'twitter:title',
+          content: res.data.pageData.meta_title
+        });
+
 
         this.metaService.updateTag({
           property: 'og:description',
           content: res.data.pageData.meta_description
         });
+
+        const metaTitle = res.data.pageData.meta_title;
+        const metaDescription = res.data.pageData.meta_description;
+
+        this.titleService.setTitle(metaTitle);
+
+        this.metaService.updateTag({
+          name: 'description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          property: 'og:title',
+          content: metaTitle
+        });
+
+        this.metaService.updateTag({
+          property: 'og:description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          property: 'og:type',
+          content: 'website'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:site_name',
+          content: 'SoccerYou'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:url',
+          content: environment.currentDomain + '/ueber-uns/'
+        });
+
+        this.metaService.updateTag({
+          property: 'og:image',
+          content: environment.currentDomain + '/assets/images/soccerYoushare.png'
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:card',
+          content: 'summary_large_image'
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:title',
+          content: metaTitle
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:description',
+          content: metaDescription
+        });
+
+        this.metaService.updateTag({
+          name: 'twitter:image',
+          content: environment.currentDomain + '/assets/images/soccerYoushare.png'
+        });
+
         /*### Meta Tags ###*/
 
         this.banner_title = res.data.pageData.banner_title;

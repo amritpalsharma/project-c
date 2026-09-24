@@ -27,7 +27,7 @@
                     <!-- <div class="col-lg-12 border-end px-0 " id="my-chat-widget"
                         [ngClass]="{ 'invisible': isLoading }">
                     </div> -->
-                    <div class="col-lg-12 border-end px-0" id="my-chat-widget">
+                    <div class="col-lg-12 border-end px-0" id="my-chat-widget" *ngIf="isChatEnable">
                     </div>
                     <div *ngIf="isLoading" class="col-sm-12" [ngClass]="{ 'invisible': isLoading }">
                          <app-loader></app-loader>

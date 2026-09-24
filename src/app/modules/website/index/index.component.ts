@@ -540,48 +540,48 @@ export class IndexComponent {
 
           ssrDebug(this.platformId, 'SLIDER_GREATER_THAN_6');
 
-          console.warn('Slider is greater than 6');
+          // console.warn('Slider is greater than 6');
         }
 
         this.club_logo_path = this.sliderDetail.imagePath;
 
-        ssrDebug(this.platformId, 'CLUB_LOGO_SET');
+        // ssrDebug(this.platformId, 'CLUB_LOGO_SET');
 
         this.pre_club_logo_path = this.sliderDetail.flagPath;
 
-        ssrDebug(this.platformId, 'PRE_CLUB_LOGO_SET');
+        // ssrDebug(this.platformId, 'PRE_CLUB_LOGO_SET');
 
         console.log("data is here", res.data.advertisementData);
 
-        ssrDebug(this.platformId, 'BEFORE_ADVERTISEMENT_DATA');
+        // ssrDebug(this.platformId, 'BEFORE_ADVERTISEMENT_DATA');
 
         this.advertisementData = res.data.advertisementData;
 
-        ssrDebug(this.platformId, 'AFTER_ADVERTISEMENT_DATA');
+        // ssrDebug(this.platformId, 'AFTER_ADVERTISEMENT_DATA');
 
         this.advertisementList = res.data.allAdsList;
 
-        ssrDebug(this.platformId, 'AFTER_ADVERTISEMENT_LIST');
+        // ssrDebug(this.platformId, 'AFTER_ADVERTISEMENT_LIST');
 
         this.imageBaseUrl = res.data.base_url;
 
-        ssrDebug(this.platformId, 'AFTER_IMAGE_BASE_URL');
+        // ssrDebug(this.platformId, 'AFTER_IMAGE_BASE_URL');
 
         this.advertisemnet_base_url = res.data.advertisemnet_base_url;
 
-        ssrDebug(this.platformId, 'AFTER_AD_BASE_URL');
+        // ssrDebug(this.platformId, 'AFTER_AD_BASE_URL');
 
         this.advertisemnet_new_base_url = res.data.advertisemnet_new_base_url;
 
-        ssrDebug(this.platformId, 'AFTER_NEW_AD_BASE_URL');
+        // ssrDebug(this.platformId, 'AFTER_NEW_AD_BASE_URL');
 
         this.isLoading = false;
 
-        ssrDebug(this.platformId, 'AFTER_LOADING_FALSE');
+       // ssrDebug(this.platformId, 'AFTER_LOADING_FALSE');
 
         this.startCountdown();
 
-        ssrDebug(this.platformId, 'AFTER_START_COUNTDOWN');
+        // ssrDebug(this.platformId, 'AFTER_START_COUNTDOWN');
       }
     });
   }
@@ -598,26 +598,26 @@ export class IndexComponent {
   // }
   startCountdown() {
 
-    ssrDebug(this.platformId, 'START_COUNTDOWN_ENTER');
+    // ssrDebug(this.platformId, 'START_COUNTDOWN_ENTER');
 
     if (!isPlatformBrowser(this.platformId)) {
-      ssrDebug(this.platformId, 'START_COUNTDOWN_SSR_RETURN');
+      // ssrDebug(this.platformId, 'START_COUNTDOWN_SSR_RETURN');
       return;
     }
 
-    ssrDebug(this.platformId, 'START_COUNTDOWN_BROWSER');
+   // ssrDebug(this.platformId, 'START_COUNTDOWN_BROWSER');
 
     this.countdown = 5;
 
     const interval = setInterval(() => {
 
-      ssrDebug(this.platformId, 'START_COUNTDOWN_INTERVAL_RUNNING');
+      // ssrDebug(this.platformId, 'START_COUNTDOWN_INTERVAL_RUNNING');
 
       this.countdown--;
 
       if (this.countdown === 0) {
 
-        ssrDebug(this.platformId, 'START_COUNTDOWN_CLEAR');
+       // ssrDebug(this.platformId, 'START_COUNTDOWN_CLEAR');
 
         clearInterval(interval);
 
@@ -735,115 +735,115 @@ export class IndexComponent {
 
   ngAfterViewInit() {
 
-    ssrDebug(this.platformId, 'NG_AFTER_VIEW_INIT_START');
+   // ssrDebug(this.platformId, 'NG_AFTER_VIEW_INIT_START');
 
     if (isPlatformBrowser(this.platformId)) {
 
-      ssrDebug(this.platformId, 'INSIDE_PLATFORM_BROWSER');
+     // ssrDebug(this.platformId, 'INSIDE_PLATFORM_BROWSER');
 
       // window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      ssrDebug(this.platformId, 'BEFORE_HERO_VIDEO');
+      // ssrDebug(this.platformId, 'BEFORE_HERO_VIDEO');
 
       const videoEl = this.heroVideo.nativeElement;
 
-      ssrDebug(this.platformId, 'AFTER_HERO_VIDEO');
+     // ssrDebug(this.platformId, 'AFTER_HERO_VIDEO');
 
       // 🔐 Ensure it's muted in code too
       videoEl.muted = true;
 
-      ssrDebug(this.platformId, 'AFTER_HERO_VIDEO_MUTED');
+     // ssrDebug(this.platformId, 'AFTER_HERO_VIDEO_MUTED');
 
       const tryPlay = () => {
 
-        ssrDebug(this.platformId, 'TRY_PLAY_START');
+       // ssrDebug(this.platformId, 'TRY_PLAY_START');
 
         const playPromise = videoEl.play();
 
         if (playPromise !== undefined) {
 
-          ssrDebug(this.platformId, 'TRY_PLAY_PROMISE_EXISTS');
+          // ssrDebug(this.platformId, 'TRY_PLAY_PROMISE_EXISTS');
 
           playPromise
             .then(() => {
               console.log('Video autoplayed successfully.');
-              ssrDebug(this.platformId, 'TRY_PLAY_SUCCESS');
+              // ssrDebug(this.platformId, 'TRY_PLAY_SUCCESS');
             })
             .catch((error) => {
               console.warn('Autoplay failed:', error);
-              ssrDebug(this.platformId, 'TRY_PLAY_FAILED');
+             // ssrDebug(this.platformId, 'TRY_PLAY_FAILED');
             });
         }
       };
 
-      ssrDebug(this.platformId, 'BEFORE_MAIN_INTERSECTION');
+     // ssrDebug(this.platformId, 'BEFORE_MAIN_INTERSECTION');
 
       if (typeof IntersectionObserver !== 'undefined') {
 
-        ssrDebug(this.platformId, 'MAIN_INTERSECTION_AVAILABLE');
+       // ssrDebug(this.platformId, 'MAIN_INTERSECTION_AVAILABLE');
 
         const io = new IntersectionObserver((entries) => {
 
-          ssrDebug(this.platformId, 'MAIN_INTERSECTION_CALLBACK');
+         // ssrDebug(this.platformId, 'MAIN_INTERSECTION_CALLBACK');
 
           if (entries[0].isIntersecting) {
 
-            ssrDebug(this.platformId, 'MAIN_VIDEO_INTERSECTING');
+           // ssrDebug(this.platformId, 'MAIN_VIDEO_INTERSECTING');
 
             videoEl.load();
 
-            ssrDebug(this.platformId, 'MAIN_VIDEO_LOADED');
+          //  ssrDebug(this.platformId, 'MAIN_VIDEO_LOADED');
 
             tryPlay();
 
-            ssrDebug(this.platformId, 'MAIN_VIDEO_PLAY_CALLED');
+           // ssrDebug(this.platformId, 'MAIN_VIDEO_PLAY_CALLED');
 
             io.disconnect();
 
-            ssrDebug(this.platformId, 'MAIN_INTERSECTION_DISCONNECTED');
+          //  ssrDebug(this.platformId, 'MAIN_INTERSECTION_DISCONNECTED');
           }
         });
 
-        ssrDebug(this.platformId, 'MAIN_INTERSECTION_CREATED');
+       // ssrDebug(this.platformId, 'MAIN_INTERSECTION_CREATED');
 
         io.observe(videoEl);
 
-        ssrDebug(this.platformId, 'MAIN_INTERSECTION_OBSERVING');
+        // ssrDebug(this.platformId, 'MAIN_INTERSECTION_OBSERVING');
 
       } else {
 
-        ssrDebug(this.platformId, 'MAIN_INTERSECTION_NOT_AVAILABLE');
+       // ssrDebug(this.platformId, 'MAIN_INTERSECTION_NOT_AVAILABLE');
       }
 
       // new code by amrit to play ads
 
-      ssrDebug(this.platformId, 'BEFORE_QUERY_SELECTOR_ALL');
+     // ssrDebug(this.platformId, 'BEFORE_QUERY_SELECTOR_ALL');
 
       const adVideos = document.querySelectorAll('.auto-play-video');
 
-      ssrDebug(this.platformId, 'AFTER_QUERY_SELECTOR_ALL');
+      // ssrDebug(this.platformId, 'AFTER_QUERY_SELECTOR_ALL');
 
       console.info('adVideos found:', adVideos.length);
 
-      ssrDebug(this.platformId, 'AD_VIDEOS_COUNT_' + adVideos.length);
+      // ssrDebug(this.platformId, 'AD_VIDEOS_COUNT_' + adVideos.length);
 
       if (adVideos.length === 0) {
 
-        ssrDebug(this.platformId, 'NO_AD_VIDEOS_FOUND');
+        // ssrDebug(this.platformId, 'NO_AD_VIDEOS_FOUND');
 
         console.warn('No advertisement videos found!');
         return;
       }
 
-      ssrDebug(this.platformId, 'BEFORE_AD_VIDEO_LOOP');
+      // ssrDebug(this.platformId, 'BEFORE_AD_VIDEO_LOOP');
 
       adVideos.forEach((adVideoEl: Element, index: number) => {
 
-        ssrDebug(this.platformId, 'INSIDE_AD_VIDEO_LOOP_' + index);
+        // ssrDebug(this.platformId, 'INSIDE_AD_VIDEO_LOOP_' + index);
 
         const video = adVideoEl as HTMLVideoElement;
 
-        ssrDebug(this.platformId, 'VIDEO_CAST_DONE_' + index);
+        // ssrDebug(this.platformId, 'VIDEO_CAST_DONE_' + index);
 
         // Force attributes for autoplay compatibility
         video.muted = true;
@@ -854,12 +854,12 @@ export class IndexComponent {
         video.setAttribute('autoplay', '');
         video.setAttribute('loop', '');
 
-        ssrDebug(this.platformId, 'VIDEO_ATTRIBUTES_DONE_' + index);
+       // ssrDebug(this.platformId, 'VIDEO_ATTRIBUTES_DONE_' + index);
 
         // Function to safely attempt autoplay
         const tryPlayAd = () => {
 
-          ssrDebug(this.platformId, 'TRY_PLAY_AD_START_' + index);
+          // ssrDebug(this.platformId, 'TRY_PLAY_AD_START_' + index);
 
           video.muted = true;
 
@@ -870,32 +870,32 @@ export class IndexComponent {
             playPromise
               .then(() => {
 
-                ssrDebug(this.platformId, 'TRY_PLAY_AD_SUCCESS_' + index);
+               // ssrDebug(this.platformId, 'TRY_PLAY_AD_SUCCESS_' + index);
 
                 console.log('Advertisement video autoplayed successfully.');
               })
               .catch((error) => {
 
-                ssrDebug(this.platformId, 'TRY_PLAY_AD_FAILED_' + index);
+               // ssrDebug(this.platformId, 'TRY_PLAY_AD_FAILED_' + index);
 
                 console.warn('Autoplay failed for advertisement:', error);
               });
           }
         };
 
-        ssrDebug(this.platformId, 'BEFORE_AD_INTERSECTION_' + index);
+        // ssrDebug(this.platformId, 'BEFORE_AD_INTERSECTION_' + index);
 
         if (typeof IntersectionObserver !== 'undefined') {
 
-          ssrDebug(this.platformId, 'AD_INTERSECTION_AVAILABLE_' + index);
+          // ssrDebug(this.platformId, 'AD_INTERSECTION_AVAILABLE_' + index);
 
           const adVideoIo = new IntersectionObserver((entries) => {
 
-            ssrDebug(this.platformId, 'AD_INTERSECTION_CALLBACK_' + index);
+            // ssrDebug(this.platformId, 'AD_INTERSECTION_CALLBACK_' + index);
 
             if (entries[0].isIntersecting) {
 
-              ssrDebug(this.platformId, 'AD_VIDEO_INTERSECTING_' + index);
+             // ssrDebug(this.platformId, 'AD_VIDEO_INTERSECTING_' + index);
 
               video.load();
 
@@ -903,38 +903,38 @@ export class IndexComponent {
 
               adVideoIo.disconnect();
 
-              ssrDebug(this.platformId, 'AD_VIDEO_INTERSECTION_DISCONNECTED_' + index);
+             // ssrDebug(this.platformId, 'AD_VIDEO_INTERSECTION_DISCONNECTED_' + index);
             }
           });
 
-          ssrDebug(this.platformId, 'AD_INTERSECTION_CREATED_' + index);
+          // ssrDebug(this.platformId, 'AD_INTERSECTION_CREATED_' + index);
 
           adVideoIo.observe(video);
 
-          ssrDebug(this.platformId, 'AD_INTERSECTION_OBSERVING_' + index);
+          // ssrDebug(this.platformId, 'AD_INTERSECTION_OBSERVING_' + index);
 
         } else {
 
-          ssrDebug(this.platformId, 'AD_INTERSECTION_NOT_AVAILABLE_' + index);
+          // ssrDebug(this.platformId, 'AD_INTERSECTION_NOT_AVAILABLE_' + index);
         }
 
-        ssrDebug(this.platformId, 'BEFORE_PAUSE_LISTENER_' + index);
+       // ssrDebug(this.platformId, 'BEFORE_PAUSE_LISTENER_' + index);
 
         // Restart if user/browser pauses it
         video.addEventListener('pause', () => {
 
-          ssrDebug(this.platformId, 'VIDEO_PAUSED_' + index);
+          // ssrDebug(this.platformId, 'VIDEO_PAUSED_' + index);
 
           console.log('Video paused, restarting...');
           tryPlayAd();
         });
 
-        ssrDebug(this.platformId, 'AFTER_PAUSE_LISTENER_' + index);
+        // ssrDebug(this.platformId, 'AFTER_PAUSE_LISTENER_' + index);
 
         // Auto replay when ended
         video.addEventListener('ended', () => {
 
-          ssrDebug(this.platformId, 'VIDEO_ENDED_' + index);
+          // ssrDebug(this.platformId, 'VIDEO_ENDED_' + index);
 
           console.log('Video ended, restarting...');
 
@@ -943,13 +943,13 @@ export class IndexComponent {
           tryPlayAd();
         });
 
-        ssrDebug(this.platformId, 'AFTER_ENDED_LISTENER_' + index);
+        // ssrDebug(this.platformId, 'AFTER_ENDED_LISTENER_' + index);
 
       });
 
-      ssrDebug(this.platformId, 'AFTER_AD_VIDEO_LOOP');
+      // ssrDebug(this.platformId, 'AFTER_AD_VIDEO_LOOP');
     }
 
-    ssrDebug(this.platformId, 'NG_AFTER_VIEW_INIT_END');
+    // ssrDebug(this.platformId, 'NG_AFTER_VIEW_INIT_END');
   }
 }

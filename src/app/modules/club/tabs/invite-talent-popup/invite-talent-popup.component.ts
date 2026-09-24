@@ -1,6 +1,12 @@
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { Component, Inject, ViewChild, ElementRef } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { inject } from '@angular/core';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { UserService } from '../../../../services/user.service';
@@ -11,6 +17,8 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-invite-talent-popup',
+  standalone: true,
+  imports: [CommonModule, TranslateModule, MatDialogModule, MatAutocompleteModule, MatChipsModule, MatFormFieldModule, MatInputModule],
   templateUrl: './invite-talent-popup.component.html',
   styleUrl: './invite-talent-popup.component.scss'
 })

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import bootstrap from './src/main.server';
 
 const app = express();
+app.set('trust proxy', true);
 
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
@@ -23,7 +24,7 @@ app.get('*', (req, res, next) => {
   engine.render({
     bootstrap,
     documentFilePath: join(browserDistFolder, 'index.html'),
-    url: req.originalUrl,
+    url: req.protocol + '://' + req.get('host') + req.originalUrl,
     publicPath: browserDistFolder,
     providers: [
       { provide: APP_BASE_HREF, useValue: req.baseUrl }

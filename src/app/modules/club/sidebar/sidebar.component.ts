@@ -20,7 +20,7 @@ export class SidebarComponent {
   isUserVerified: boolean = true;
   isNum: Number = 1;
   locksideBar: boolean = true;
-
+  isChatEnable: boolean = false;
   currentLoggedInPermission: string = this.sharedDataService.getCurrentStatus();
 
 
@@ -75,6 +75,17 @@ export class SidebarComponent {
       }
       this.locksideBar = false;
       this.isLoadingStatus = false;
+    });
+  }
+
+  getChatStatus() {
+    this.socketService.getLoggedInUserChatStatus().then((result) => {
+      if (result === true) {
+        this.isChatEnable = true;
+      } else {
+        this.isChatEnable = false;
+      }
+      // this.isChatEnable = false;
     });
   }
 

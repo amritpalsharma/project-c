@@ -93,14 +93,14 @@ export const environment = {
     'home', 'talent', 'clubs_and_scouts', 'about_us', 'pricing', 'news', 'contact', 'imprint', 'privacy_policy', 'terms_and_conditions', 'cookie_policy', 'faq', 'content_page'
   ],
   // apiUrl: 'https://apitest.socceryou.ch/api/',
-  paymentMode: 'test',
-  apiUrl: 'https://apitest.socceryou.ch/api/',
-  apiBaseUrl: 'https://apitest.socceryou.ch/',
-  baseUrl: 'https://apitest.socceryou.ch/uploads/',
-  url: 'https://apitest.socceryou.ch/',
-  socketUrl: 'https://alertstest.socceryou.ch/', 
+  paymentMode: 'live',
+  apiUrl: 'https://api.socceryou.ch/api/',
+  apiBaseUrl: 'https://api.socceryou.ch/',
+  baseUrl: 'https://api.socceryou.ch/uploads/',
+  url: 'https://api.socceryou.ch/',
+  socketUrl: 'https://alerts.socceryou.ch/',
   // socketUrl: 'https://alertstest.socceryou.ch/', 
-  mailchimp: { 
+  mailchimp: {
     apiUrl: 'https://us5.api.mailchimp.com/3.0/lists/7afbbb070a/members',
     apiKey: '62a0ffa8d6e9c3d5ed7c8a09e9111b41-us17',  // Correct API key
   },
@@ -108,12 +108,12 @@ export const environment = {
   //6Ld7hb8qAAAAAOVuEobWsckFQVqnzeqmXm6ljs_W
   //for staging : 6LegcsYqAAAAAGqGAxm-bpXs96qJdYcxBMIOrD26
   captchaKey: '6LdrnMcqAAAAAFF3MvbmI8vhzplwmf_EIUuQc1jZ',
-  // currentDomain: 'https://staging.socceryou.pt'
+  // currentDomain: 'https://testing.socceryou.ch'
   // currentDomain: 'https://www.socceryou.al'
-  // currentDomain: 'https://www.socceryou.at'
+  // currentDomain: 'https://www.socceryou.at' // missing
   // currentDomain: 'https://www.socceryou.be'
   // currentDomain: 'https://www.socceryou.ch'
-  // currentDomain: 'https://www.socceryou.co.uk'
+  currentDomain: 'https://www.socceryou.co.uk'
   // currentDomain: 'https://www.socceryou.de'
   // currentDomain: 'https://www.socceryou.dk'
   // currentDomain: 'https://www.socceryou.es'
@@ -121,6 +121,5 @@ export const environment = {
   // currentDomain: 'https://www.socceryou.it'
   // currentDomain: 'https://www.socceryou.org'
   // currentDomain: 'https://www.socceryou.pt'  
-  currentDomain: 'https://www.socceryou.se'
+  // currentDomain: 'https://www.socceryou.se'
 } as const;
-

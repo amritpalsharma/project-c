@@ -12,7 +12,7 @@ export class SeoService {
     private title: Title,
     private meta: Meta,
     @Inject(DOCUMENT) private document: Document
-  ) { 
+  ) {
     this.setOrganizationSchema();
   }
 
@@ -25,6 +25,11 @@ export class SeoService {
     this.meta.updateTag({
       name: 'description',
       content: description
+    });
+
+    this.meta.updateTag({
+      property: 'og:title',
+      content: title
     });
 
   }
@@ -52,7 +57,7 @@ export class SeoService {
   }
 
   setHreflangs(pageConfig: any) {
-    console.log('herfLang picked from app component in seo service', pageConfig);
+    // console.log('herfLang picked from app component in seo service', pageConfig);
     this.document
       .querySelectorAll('link[rel="alternate"]')
       .forEach(x => x.remove());
@@ -66,7 +71,7 @@ export class SeoService {
       link.href = url as string;
 
       this.document.head.appendChild(link);
-      console.log('herfLang alternate link is ', link.href);
+      // console.log('herfLang alternate link is ', link.href);
     });
 
   }
@@ -97,7 +102,7 @@ export class SeoService {
 
     const script = this.document.createElement('script');
 
-    console.log('Schema Url is '+host)
+    // console.log('Schema Url is '+host)
     script.type = 'application/ld+json';
 
     script.text = JSON.stringify(schema);

@@ -1,0 +1,11 @@
+/
+/talents
+/clubs-scouts
+/about-us
+/pricing
+/faq
+/news
+/imprint
+/privacy
+/terms-conditions
+/contact

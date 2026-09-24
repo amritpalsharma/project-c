@@ -48,38 +48,8 @@ export class SocketService {
   userToken: any;
 
   constructor(private http: HttpClient) {
-    // Initialize the socket connection
-    this.socket = io(this.socketUrl);
-    this.socket2 = io(this.socketUrl2, {
-      auth: {
-        projectId: 'soccer'
-      }
-    });
-
-    this.socket2.on('connect', () => {
-      console.log('✅ socket2 connected:', this.socket2.id);
-    });
-
-    this.socket2.on('disconnect', () => {
-      console.log('❌ socket2 disconnected');
-    });
-
-    this.socket2.on('connect_error', (err) => {
-      console.error('🚨 socket2 error:', err.message);
-    });
-
-    this.socket2.on('new-notification', ({ message }) => {
-      console.log('workng new socket', message);
-      let jsonData = localStorage.getItem("userData") || '';
-      let userData = JSON.parse(jsonData);
-      if (message?.senderDetails?.companyCode == userData.id) {
-        console.log('sending message notification', message, message?.senderDetails?.companyCode, message?.receiverDetails?.companyCode, this.onlineUsers)
-        if (!this.onlineUsers[message?.receiverDetails?.companyCode]) {
-          this.notificationTrigger(message?.senderDetails?.companyCode, message?.receiverDetails?.companyCode, message?.content)
-        }
-        this.socket.emit('sendMessage2', { senderId: message?.senderDetails?.companyCode, receiverId: message?.receiverDetails?.companyCode })
-      }
-    })
+    this.socket = {} as Socket;
+    this.socket2 = {} as Socket;
 
     let jsonData = '';
     let langId = '';
@@ -90,8 +60,34 @@ export class SocketService {
     // SSR SAFE CHECK
     if (isPlatformBrowser(this.platformId)) {
 
-      // Initialize socket only in browser
+      // Initialize sockets only in the browser.
       this.socket = io(this.socketUrl);
+      this.socket2 = io(this.socketUrl2, {
+        auth: { projectId: 'soccer' }
+      });
+
+      this.socket2.on('connect', () => {
+        console.log('socket2 connected:', this.socket2.id);
+      });
+
+      this.socket2.on('disconnect', () => {
+        console.log('socket2 disconnected');
+      });
+
+      this.socket2.on('connect_error', (err) => {
+        console.error('socket2 error:', err.message);
+      });
+
+      this.socket2.on('new-notification', ({ message }) => {
+        const jsonData = localStorage.getItem('userData') || '';
+        const userData = JSON.parse(jsonData);
+        if (message?.senderDetails?.companyCode == userData.id) {
+          if (!this.onlineUsers[message?.receiverDetails?.companyCode]) {
+            this.notificationTrigger(message?.senderDetails?.companyCode, message?.receiverDetails?.companyCode, message?.content);
+          }
+          this.socket.emit('sendMessage2', { senderId: message?.senderDetails?.companyCode, receiverId: message?.receiverDetails?.companyCode });
+        }
+      });
 
       jsonData = localStorage.getItem("userData") || '';
 
@@ -307,6 +303,42 @@ export class SocketService {
 
       });
 
+  }
+
+  getLoggedInUserChatStatus(): Promise<any> {
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.userToken}`
+    });
+
+    const apiUrl = environment.apiUrl;
+
+    return this.http
+      .get<ApiResponse>(`${apiUrl}/check-user-chatStatus`, { headers })
+      .toPromise()
+      .then((response: any) => {
+
+        if (
+          response.is_chat_enable === true &&
+          response.data.userData.is_chat_enable !== '' &&
+          response.data.userData.is_chat_enable !== undefined
+        ) {
+
+          return response.data.userData.is_chat_enable;
+
+        } else {
+
+          return false;
+
+        }
+
+      })
+      .catch((error) => {
+
+        console.error('Error:', error);
+
+        return false;
+
+      });
   }
 
   getLoggedInUserPaymentStatus(): Promise<any> {

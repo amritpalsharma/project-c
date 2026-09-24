@@ -62,7 +62,7 @@ import { AddRepresentatorPopupComponent } from './add-representator-popup/add-re
 import { TeamsTabComponent } from './tabs/teams-tab/teams-tab.component';
 import { SightingTabComponent } from './tabs/sighting-tab/sighting-tab.component';
 import { UploadAttachmentComponent } from './tabs/upload-attachment/upload-attachment.component';
-import { InviteTalentPopupComponent } from './tabs/invite-talent-popup/invite-talent-popup.component';
+// import { InviteTalentPopupComponent } from './tabs/invite-talent-popup/invite-talent-popup.component';
 import { CreateSightPopupComponent } from './tabs/create-sight-popup/create-sight-popup.component';
 import { AddNewTalentComponent } from './tabs/add-new-talent/add-new-talent.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -127,7 +127,7 @@ export const MY_FORMATS = {
     TeamsTabComponent,
     SightingTabComponent,
     UploadAttachmentComponent,
-    InviteTalentPopupComponent,
+    // InviteTalentPopupComponent,
     CreateSightPopupComponent,
     AddNewTalentComponent
   ],

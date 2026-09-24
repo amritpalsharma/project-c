@@ -23,6 +23,7 @@ export class SidebarComponent implements OnInit {
   isUserVerified: boolean = false;
   loggedInUser: any = localStorage.getItem('userInfo');
   locksideBar: boolean = true;
+  isChatEnable: boolean = false;
   // New Code
   private routerEventsSubscription!: Subscription
   constructor(
@@ -55,6 +56,7 @@ export class SidebarComponent implements OnInit {
       }
       this.isUserVerified = false;
       this.getUserStatus();
+      this.getChatStatus();
 
       this.routerEventsSubscription = this.router.events.subscribe((event) => {
         if (event instanceof NavigationStart) {
@@ -79,6 +81,18 @@ export class SidebarComponent implements OnInit {
         }
       });
     }
+  }
+
+  getChatStatus() {
+    this.socketService.getLoggedInUserChatStatus().then((result) => {
+      console.info('result_result', typeof result)
+      if (result === true) {
+        this.isChatEnable = true;
+      } else {
+        this.isChatEnable = false;
+      }
+      // this.isChatEnable = false;
+    });
   }
 
   getUserStatus() {
@@ -190,6 +204,7 @@ export class SidebarComponent implements OnInit {
   }
 
   comingSoonPopup(event: Event) {
+    console.log('chat is working now')
     event.preventDefault();
     this.dialog.open(ChatComingSoonComponent, {
       width: '500px',

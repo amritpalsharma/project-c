@@ -21,6 +21,8 @@ export class SidebarComponent {
   loggedInUser: any = localStorage.getItem('userInfo');
   locksideBar: boolean = true;
   currentLoggedInPermission: string = this.sharedDataService.getCurrentStatus();
+  isChatEnable: boolean = false;
+
   constructor(
     private authService: AuthService,
     private globalSettings: GlobalSettingsService,
@@ -55,8 +57,19 @@ export class SidebarComponent {
       });
     }
     this.getUserStatus();
+    this.getChatStatus();
   }
   isLoadingStatus: boolean = true;
+  getChatStatus() {
+    this.socketService.getLoggedInUserChatStatus().then((result) => {
+      if (result === true) {
+        this.isChatEnable = true;
+      } else {
+        this.isChatEnable = false;
+      }
+      // this.isChatEnable = false;
+    });
+  }
   getUserStatus() {
     this.socketService.getLoggedInUserStatus().then((result) => {
       if (result == 2) {

@@ -5,7 +5,7 @@ import {
     inject,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { TalkService } from '../../../services/talkjs.service';
+// import { TalkService } from '../../../services/talkjs.service';
 import { ChatPopupComponent } from './chat-popup/chat-popup.component';
 import { GlobalSettingsService } from '../../../services/global-settings.service';
 import { Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { ChatjsService } from '../../../services/chatjs.service';
 
 import { ThemeService } from '../../../services/theme.service';
 import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
+import { SocketService } from '../../../services/socket.service';
 
 @Component({
     selector: 'talent-chat',
@@ -24,19 +25,32 @@ export class ChatComponent implements AfterViewInit {
     userData: any;
     users: any[] = [];
     isLoading = true;
-    theme: string = 'default';
+    theme: string = 'dark';
+    isChatEnable: boolean = true;
 
     constructor(
-        private talkService: TalkService,
+        // private talkService: TalkService,
         private globalSettings: GlobalSettingsService,
         private router: Router,
         private chatjs: ChatjsService,
         private themeService: ThemeService,
+        private socketService: SocketService,
         private translate: TranslateService
-    ) { }
+    ) {
+        // this.getChatStatus();
+    }
 
 
-
+    getChatStatus() {
+        this.socketService.getLoggedInUserChatStatus().then((result) => {
+            if (result === true) {
+                this.isChatEnable = true;
+            } else {
+                this.isChatEnable = false;
+            }
+            // this.isChatEnable = false;
+        });
+    }
     editinbox() {
         this.users = [];
         this.dialog.open(ChatPopupComponent, {
@@ -75,7 +89,7 @@ export class ChatComponent implements AfterViewInit {
                 // await this.talkService.createOneOnOneConversation(u.id, u.name, u.email, u.photoUrl);
             } else if (this.users.length > 1) {
                 // this.talkService.createGroupConversation(this.talkService['session']!.id + '_' + Date.now(), this.users);
-                this.talkService.createGroupConversation(this.generateGroupId(), this.users);
+                // this.talkService.createGroupConversation(this.generateGroupId(), this.users);
 
             }
         });
@@ -94,12 +108,12 @@ export class ChatComponent implements AfterViewInit {
         console.info('otherUserData', otherUserData)
         if (otherUserData) {
             const otherUser = JSON.parse(otherUserData);
-            await this.talkService.createOneOnOneConversation(
-                otherUser.id,
-                otherUser.name,
-                otherUser.email,
-                otherUser.photoUrl
-            );
+            // await this.talkService.createOneOnOneConversation(
+            //     otherUser.id,
+            //     otherUser.name,
+            //     otherUser.email,
+            //     otherUser.photoUrl
+            // );
         }
         setTimeout(() => (this.isLoading = false), 100);
     }
@@ -197,20 +211,20 @@ export class ChatComponent implements AfterViewInit {
         };
 
         // ✅ Set theme before init
-        this.talkService.currentTheme = this.theme;
+        // this.talkService.currentTheme = this.theme;
         let role;
         // if (this.userData.role && Number(this.userData.role) === 1) {
         //     role = 'hidden';
         // } else {
 
         // }
-        this.talkService.setCurrentUserRoleAndId('default', this.userData.id);
+        // this.talkService.setCurrentUserRoleAndId('default', this.userData.id);
 
         // ✅ Initialize session
-        await this.talkService.init(user);
+        // await this.talkService.init(user);
 
         // ✅ Mount inbox with theme
-        this.talkService.mountInboxWithTheme();
+        // this.talkService.mountInboxWithTheme();
 
         // Optional: handle open_chat param
         setTimeout(() => {

@@ -96,9 +96,13 @@ export class AuthService {
   forgotPassword(email: string): Observable<any> {
     let confirmation_link = '';
     if (isPlatformBrowser(this.platformId)) {
-      // confirmation_link = window.location.origin + '/home';
+      confirmation_link = window.location.origin + '/home';
     }
-    return this.http.post(`${this.apiUrl}/forgot-password`, { email, confirmation_link });
+    let langID = '';
+    if (isPlatformBrowser(this.platformId)) {
+      langID = String(localStorage.getItem('lang_id'));
+    }
+    return this.http.post(`${this.apiUrl}/forgot-password`, { email, confirmation_link, langID });
   }
 
   loginWithMagic(magic_link_url: string): Observable<any> {

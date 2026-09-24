@@ -1,0 +1,12 @@
+/
+/news
+/cookie
+/talente
+/clubs-scouts
+/ueber-uns
+/preise
+/impressum
+/datenschutz
+/agb
+/kontakt
+/explore

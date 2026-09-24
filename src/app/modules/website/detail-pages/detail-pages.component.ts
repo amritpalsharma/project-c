@@ -5,9 +5,10 @@ import { ShareService } from '../../../services/share.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { ssrDebug } from '../../../services/ssr-debug';
 import { Title, Meta } from '@angular/platform-browser';
+import { SeoService } from '../../../services/seo.service-new';
 
 @Component({
   selector: 'app-detail-pages',
@@ -35,6 +36,9 @@ export class DetailPagesComponent {
     private router: Router,
     private webPages: WebPages,
     private metaService: Meta,
+    private titleService: Title,
+    private seoService: SeoService,
+    @Inject(DOCUMENT) private document: Document,
     private translateService: TranslateService,
     private sanitizer: DomSanitizer,
     @Inject(PLATFORM_ID) private platformId: Object
@@ -73,27 +77,15 @@ export class DetailPagesComponent {
     let noSpace = str.replace(/\s+/g, '');
     this.webPages.getNewsContentPage(noSpace, languageId).subscribe((res) => {
       if (res.status) {
-        /*### Meta Tags ###*/
-        this.metaService.updateTag({
-          name: 'description',
-          content: res.data.metaArr.meta_description
-        });
+        const title = res.data.metaArr?.meta_title || res.data.news?.title || 'SoccerYou News';
+        const description = res.data.metaArr?.meta_description || 'Read the latest news from SoccerYou.';
+        const url = this.document.location?.href || 'https://www.socceryou.ch/news/' + encodeURIComponent(this.id);
+        const image = this.toAbsoluteUrl(res.data.metaArr?.meta_image || (res.data.news_img_path + res.data.news?.featured_image));
 
-        this.metaService.updateTag({
-          property: 'og:title',
-          content: res.data.metaArr.meta_title
-        });
-
-        this.metaService.updateTag({
-          property: 'og:description',
-          content: res.data.metaArr.meta_description
-        });
-
-        this.metaService.updateTag({
-          property: 'og:image',
-          content: res.data.metaArr.meta_image
-        });
-        /*### Meta Tags ###*/
+        this.titleService.setTitle(title);
+        this.seoService.updateMetaData(title, description, image, url);
+        this.metaService.updateTag({ property: 'og:type', content: 'article' }, 'property="og:type"');
+        this.seoService.setCanonical(url);
         this.news = res.data.news;
         this.moreNews = res.data.moreNews;
         this.news.content = this.sanitizer.bypassSecurityTrustHtml(this.news.content);
@@ -104,6 +96,17 @@ export class DetailPagesComponent {
         this.news = [];
       }
     });
+  }
+  private toAbsoluteUrl(value: string | undefined): string | undefined {
+    if (!value) {
+      return undefined;
+    }
+
+    try {
+      return new URL(value, this.document.location?.origin || 'https://www.socceryou.ch').href;
+    } catch {
+      return undefined;
+    }
   }
   closeAd(index: number) {
     this.adVisible[index] = false; // Set the specific ad to not visible based on index

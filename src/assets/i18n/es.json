@@ -1491,5 +1491,6 @@
   "updateSubscriptionSuccess": "Tu suscripción se ha actualizado correctamente.",
   "chatFeatureTitle": "Función de chat disponible próximamente!",
   "chatFeatureSubTitle": "Estamos trabajando en una nueva y emocionante forma de comunicarse directamente desde SoccerYou.",
-  "chatFeatureBtn": "Ir al panel de control"
+  "chatFeatureBtn": "Ir al panel de control",
+  "talentFree": "Gratis para siempre"
 }
