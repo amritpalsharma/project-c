@@ -112,8 +112,8 @@ export const environment = {
   // currentDomain: 'https://www.socceryou.al'
   // currentDomain: 'https://www.socceryou.at' // missing
   // currentDomain: 'https://www.socceryou.be'
-  // currentDomain: 'https://www.socceryou.ch'
-  currentDomain: 'https://www.socceryou.co.uk'
+  currentDomain: 'https://www.socceryou.ch'
+  // currentDomain: 'https://www.socceryou.co.uk'
   // currentDomain: 'https://www.socceryou.de'
   // currentDomain: 'https://www.socceryou.dk'
   // currentDomain: 'https://www.socceryou.es'

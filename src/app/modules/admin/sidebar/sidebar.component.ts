@@ -6,6 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { BrowserService } from '../../../services/browser.service';
 import { isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID, Inject } from '@angular/core';
+import { SocketService } from '../../../services/socket.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -15,12 +16,13 @@ import { PLATFORM_ID, Inject } from '@angular/core';
 export class SidebarComponent {
   sidebarOpen: boolean = true;
   isNum: Number = 1;
-
+  isChatEnable: boolean = false;
   constructor(
     private authService: AuthService,
     private globalSettings: GlobalSettingsService,
     public dialog: MatDialog,
     private browserService: BrowserService,
+    private socketService: SocketService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
 
@@ -34,8 +36,19 @@ export class SidebarComponent {
         document.body.classList.remove('compact-sidebar');
         document.body.classList.add('mobile-sidebar-active');
         this.isNum = 0;
+        this.getChatStatus();
       }
     }
+  }
+  getChatStatus() {
+    this.socketService.getLoggedInUserChatStatus().then((result) => {
+      console.info('result_result', typeof result)
+      if (result === true) {
+        this.isChatEnable = true;
+      } else {
+        this.isChatEnable = false;
+      }
+    });
   }
   toggleState() {
     this.sidebarOpen = !this.sidebarOpen;

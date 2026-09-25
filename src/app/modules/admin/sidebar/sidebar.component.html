@@ -71,7 +71,8 @@
       </li>
       <li>
         <!-- <a (click)="comingSoonPopup($event)" routerLinkActive="active" -->
-        <a routerLink="/admin/inbox" (click)="closeSidebar(true)" routerLinkActive="active"
+
+        <!-- <a routerLink="/admin/inbox" (click)="closeSidebar(true)" routerLinkActive="active"
           [matTooltip]="!sidebarOpen ? ('inbox' | translate) : ''" matTooltipPosition="right"><svg width="28"
             height="26" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="my-svg-icon">
             <path
@@ -79,7 +80,20 @@
               fill="white" class="my-path" />
           </svg>
           <p class="sidebar_menu_span"> {{ 'inbox' | translate }}</p>
+        </a> -->
+        <a [routerLink]="isChatEnable ? '/admin/inbox' : null"
+          (click)="isChatEnable ? closeSidebar(true) : comingSoonPopup($event)" routerLinkActive="active"
+          [matTooltip]="!sidebarOpen ? ('inbox' | translate) : ''" matTooltipPosition="right">
+          <svg width="28" height="26" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="my-svg-icon">
+            <path
+              d="M0 0H20V16H10.3438L4 21.0938V16H0V0ZM2 2V14H6V16.9062L9.65625 14H18V2H2ZM22 4H28V20H24V25.0938L17.6562 20H8.34375L10.8438 18H18.3438L22 20.9062V18H26V6H22V4Z"
+              fill="white" class="my-path" />
+          </svg>
+
+          <p class="sidebar_menu_span">{{ 'inbox' | translate }}</p>
         </a>
+
       </li>
       <li>
         <a routerLink="/admin/marketing" (click)="closeSidebar(true)" routerLinkActive="active"
