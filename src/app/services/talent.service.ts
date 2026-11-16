@@ -32,7 +32,7 @@ export class TalentService {
   message$ = this.messageSource.asObservable();
   public lang: any;
   languages: any = environment.langs;
-  private apiUrl3 = "https://alertstest.socceryou.ch/";
+  private apiUrl3 = environment.socketUrl;
 
   constructor(private http: HttpClient) {
 

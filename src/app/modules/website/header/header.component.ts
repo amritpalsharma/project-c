@@ -25,6 +25,7 @@ import { MatSelectChange } from '@angular/material/select';
 import { PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ssrDebug } from '../../../services/ssr-debug';
+import { RecaptchaComponent } from 'ng-recaptcha';
 
 @Component({
   selector: 'app-header',
@@ -34,6 +35,10 @@ import { ssrDebug } from '../../../services/ssr-debug';
 export class HeaderComponent implements OnInit {
   @ViewChild('invalidCredMessage') invalidCredMessage!: ElementRef;
   @ViewChild('registerForm') registerForm!: NgForm;
+  @ViewChild('registerCaptcha') registerCaptcha?: RecaptchaComponent;
+  captchaKey: string = environment.captchaKey;
+  registerCaptchaToken: string | null = null;
+  showRegisterCaptchaError: boolean = false;
   isPageLoaded: boolean = false;
   //default language
   isHideClubSection: boolean = false;
@@ -875,10 +880,26 @@ export class HeaderComponent implements OnInit {
     this.isHideClubSection = value;
   }
 
+  onRegisterCaptchaResolved(token: string | null): void {
+    this.registerCaptchaToken = token;
+    this.showRegisterCaptchaError = !token;
+  }
+
+  private resetRegisterCaptcha(): void {
+    this.registerCaptchaToken = null;
+    this.registerCaptcha?.reset();
+  }
+
   register() {
     if (typeof window === 'undefined') {
       return;
     }
+    if (!this.registerCaptchaToken) {
+      this.showRegisterCaptchaError = true;
+      this.toastr.warning(this.translateService.instant('fillCaptcha'), this.errorTxt);
+      return;
+    }
+    this.showRegisterCaptchaError = false;
     // this.isFormValid();
     this.registerButtonClicked = true;
     // console.log(this.role);
@@ -974,7 +995,8 @@ export class HeaderComponent implements OnInit {
       team_id: this.team_id,
       country: this.selectedCountry,
       team_type: this.gender,
-      have_no_club: this.isHideClubSection === true ? '1' : '0'
+      have_no_club: this.isHideClubSection === true ? '1' : '0',
+      captchaToken: this.registerCaptchaToken
       // company_name:this.selectedCountry
     };
     if (this.privacyPolicy === false) {
@@ -1010,6 +1032,7 @@ export class HeaderComponent implements OnInit {
           if (registerModal) {
             registerModal.hide();
           }
+          this.resetRegisterCaptcha();
           this.router.navigate(['/email-verify']);
 
           // const loginModal = new bootstrap.Modal(document.getElementById('exampleModal-login'));
@@ -1048,6 +1071,7 @@ export class HeaderComponent implements OnInit {
           // this.toastr.error(errorMessage.trim(), this.registrationFailed);
           this.registerError = errorMessage.trim();
           this.registerFormSubmitted = false;
+          this.resetRegisterCaptcha(); // tokens are single-use
         }
       },
       (error) => {
@@ -1068,6 +1092,7 @@ export class HeaderComponent implements OnInit {
         this.toastr.error(errorMessage, 'Registration Failed');
         this.registerError = errorMessage;
         this.registerFormSubmitted = false;
+        this.resetRegisterCaptcha(); // tokens are single-use
       }
     );
   }

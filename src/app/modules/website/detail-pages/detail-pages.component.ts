@@ -30,6 +30,7 @@ export class DetailPagesComponent {
 
   blogUrl: string = '';
   description: string = '';
+  languageSlugs: any = [];
   constructor(
     private shareService: ShareService,
     private route: ActivatedRoute,
@@ -62,11 +63,37 @@ export class DetailPagesComponent {
     });
     // this.getTranslation(); News
     this.getPageData(this.currentLang);
+    // this.webPages.languageId$.subscribe((data) => {
+    //   this.currentLang = data;
+    //   this.getPageData(data);
+    // });
     this.webPages.languageId$.subscribe((data) => {
       this.currentLang = data;
-      this.getPageData(data);
-      // this.getTranslation();
+
+      const languageMap: { [key: number]: string } = {
+        1: 'en',
+        2: 'de',
+        3: 'it',
+        4: 'fr',
+        5: 'es',
+        6: 'pt',
+        7: 'da',
+        8: 'sv'
+      };
+
+      const languageCode = languageMap[Number(data)];
+
+      const translation = this.languageSlugs.find(
+        (item: any) => item.language_code === languageCode
+      );
+
+      if (translation) {
+        this.router.navigate(['/news', translation.slug]);
+      }
+
+      // this.getPageData(data);
     });
+
 
   }
 
@@ -90,6 +117,7 @@ export class DetailPagesComponent {
         this.moreNews = res.data.moreNews;
         this.news.content = this.sanitizer.bypassSecurityTrustHtml(this.news.content);
         this.news.featured_image = res.data.news_img_path + res.data.news.featured_image;
+        this.languageSlugs = res.data.news.languageSlugs;
         // this.news.content = this.sanitizer.bypassSecurityTrustHtml(this.news.content);
       } else {
         this.moreNews = [];
