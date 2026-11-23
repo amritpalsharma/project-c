@@ -147,6 +147,12 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
 
+    // SY-02: keep <html lang> in sync with the language shown
+    if (isPlatformBrowser(this.platformId)) {
+      this.setHtmlLang(this.translateService.currentLang || localStorage.getItem('lang') || 'en');
+      this.translateService.onLangChange.subscribe((e) => this.setHtmlLang(e.lang));
+    }
+
     // Check if the logout message flag is set
     this.updateSeo();
     this.router.events
@@ -202,6 +208,40 @@ export class AppComponent implements OnInit {
     // this.checkBodyClass()
   }
 
+  /** Market locale per domain ending, used for <html lang> (e.g. .ch -> de-CH). */
+  private readonly marketLocales: Record<string, string> = {
+    ch: 'de-CH', de: 'de-DE', at: 'de-AT', it: 'it-IT', fr: 'fr-FR', be: 'fr-BE',
+    es: 'es-ES', pt: 'pt-PT', dk: 'da-DK', se: 'sv-SE', 'co.uk': 'en-GB',
+  };
+
+  private domainEnding(): string {
+    if (!isPlatformBrowser(this.platformId)) {
+      return 'ch';
+    }
+    const host = window.location.hostname;
+    return host.endsWith('.co.uk') ? 'co.uk' : (host.split('.').pop() || '');
+  }
+
+  /**
+   * SY-02: the site the visitor is on, so each market's canonical points at itself
+   * (one build serves all domains; environment.currentDomain is always .ch).
+   * Real SoccerYou domains are normalised to https://www.<domain>.
+   */
+  private siteOrigin(): string {
+    if (!isPlatformBrowser(this.platformId)) {
+      return environment.currentDomain;
+    }
+    const host = window.location.hostname.replace(/^www\./, '');
+    return /^socceryou\./.test(host) ? `https://www.${host}` : window.location.origin;
+  }
+
+  /** SY-02: <html lang> = shown language, with the market's region when it matches (de on .ch -> de-CH). */
+  private setHtmlLang(langSlug: string): void {
+    const base = ({ dk: 'da', se: 'sv' } as Record<string, string>)[langSlug] || langSlug || 'en';
+    const market = this.marketLocales[this.domainEnding()];
+    this.document.documentElement.lang = market && market.startsWith(base + '-') ? market : base;
+  }
+
   private getSeoKey(): string | null {
 
     let route = this.activatedRoute;
@@ -235,7 +275,7 @@ export class AppComponent implements OnInit {
     ) {
 
       this.seoService.setHreflangs(SEO_ROUTES.home);
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
 
       return;
 
@@ -256,7 +296,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.talent)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -274,7 +314,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.clubs)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -294,7 +334,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.about)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -315,7 +355,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.pricing)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -329,7 +369,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.faq)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -347,7 +387,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.imprint)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -368,7 +408,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.privacy)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -389,7 +429,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.terms)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -407,7 +447,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.contact)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -421,7 +461,7 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.news)
       // );
-      this.seoService.setCanonical(environment.currentDomain + path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
 
@@ -435,9 +475,14 @@ export class AppComponent implements OnInit {
       // this.seoService.setCanonical(
       //   this.globalSettings.getCanonical(SEO_ROUTES.explore)
       // );
-      this.seoService.setCanonical(path);
+      this.seoService.setCanonical(this.siteOrigin() + path);
       return;
     }
+
+    // Any other page (news articles, profiles, ...): canonical = this page on this
+    // domain, and drop the home page's hreflang list that came with the prerendered HTML.
+    this.seoService.setHreflangs({});
+    this.seoService.setCanonical(this.siteOrigin() + path);
   }
 
   checkBodyClass() {
