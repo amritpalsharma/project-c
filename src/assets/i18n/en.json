@@ -552,6 +552,7 @@
   "emailRequiredError": "Email is required.",
   "emailTakenError": "Email is already taken.",
   "passwordRequiredError": "Password is required.",
+  "passwordRulesError": "Password must be 8–64 characters with an uppercase letter, a lowercase letter, a number and a special character.",
   "confirmPasswordLabel": "Confirm Password",
   "confirmPasswordPlaceholder": "Confirm Password",
   "confirmPasswordError": "Passwords do not match.",

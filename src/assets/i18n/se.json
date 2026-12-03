@@ -322,6 +322,7 @@
   "emailRequiredError": "Email är obligatoriskt.",
   "emailTakenError": "Email är redan upptagen.",
   "passwordRequiredError": "Lösenord är obligatoriskt.",
+  "passwordRulesError": "Lösenordet måste vara 8–64 tecken med en stor bokstav, en liten bokstav, en siffra och ett specialtecken.",
   "confirmPasswordLabel": "Bekräfta lösenord",
   "confirmPasswordPlaceholder": "Bekräfta lösenord",
   "confirmPasswordError": "Lösenorden matchar inte.",

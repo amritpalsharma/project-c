@@ -324,6 +324,7 @@
   "emailRequiredError": "Email obligatoire.",
   "emailTakenError": "Email déjà utilisée.",
   "passwordRequiredError": "Mot de passe obligatoire.",
+  "passwordRulesError": "Le mot de passe doit contenir 8 à 64 caractères, dont une majuscule, une minuscule, un chiffre et un caractère spécial.",
   "confirmPasswordLabel": "Confirmer le mot de passe",
   "confirmPasswordPlaceholder": "Confirmer le mot de passe",
   "confirmPasswordError": "Les mots de passe ne correspondent pas.",

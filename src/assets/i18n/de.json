@@ -363,6 +363,7 @@
   "emailRequiredError": "Email ist erforderlich.",
   "emailTakenError": "Email ist bereits vergeben.",
   "passwordRequiredError": "Passwort ist erforderlich.",
+  "passwordRulesError": "Das Passwort muss 8–64 Zeichen lang sein und einen Gross- und einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.",
   "confirmPasswordLabel": "Passwort bestätigen",
   "confirmPasswordPlaceholder": "Passwort bestätigen",
   "confirmPasswordError": "Passwörter stimmen nicht überein.",

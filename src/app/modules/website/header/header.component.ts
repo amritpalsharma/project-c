@@ -110,6 +110,7 @@ export class HeaderComponent implements OnInit {
   usernameRequired: string = '';
   emailRequiredError: string = '';
   passwordRequiredError: string = '';
+  passwordRulesError: string = '';
   confirmPasswordError: string = '';
 
   allLanguage = [];
@@ -855,21 +856,28 @@ export class HeaderComponent implements OnInit {
     return emailPattern.test(email);
   }
 
-  isValidated() {
-    const firstNameValid = /^[a-zA-Z\s]{2,50}$/.test(this.firstName);
-    const lastNameValid = /^[a-zA-Z\s]{2,50}$/.test(this.lastName);
+  /**
+   * Returns true when the registration fields are valid, otherwise the error message to show.
+   */
+  isValidated(): true | string {
+    // Names: letters of any language (Müller, Zoë, Çelik), spaces, hyphens, apostrophes, dots
+    const nameRe = /^[\p{L}\p{M}][\p{L}\p{M}\s'’.-]{1,49}$/u;
+    const firstNameValid = nameRe.test((this.firstName || '').trim());
+    const lastNameValid = nameRe.test((this.lastName || '').trim());
     // const usernameValid = /^[a-zA-Z0-9._-]{3,20}$/.test(this.username);
-    const emailValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(this.email);
-    const passwordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,20}$/.test(this.password);
+    const emailValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test((this.email || '').trim());
+    // Password: 8-64 characters with a lowercase and an uppercase letter, a digit and any special character
+    const pwd = this.password || '';
+    const passwordValid = pwd.length >= 8 && pwd.length <= 64
+      && /\p{Ll}/u.test(pwd) && /\p{Lu}/u.test(pwd) && /\d/.test(pwd) && /[^\p{L}\p{N}]/u.test(pwd);
     const confirmPasswordValid = this.password === this.confirmPassword;
-
-    // Checking for errors
 
     if (!firstNameValid) return this.firstNameRequired;
     if (!lastNameValid) return this.lastNameRequired;
     // if (!usernameValid) return this.usernameRequired;
     if (!emailValid) return this.emailRequiredError;
-    if (!passwordValid) return this.passwordRequiredError;
+    if (!pwd) return this.passwordRequiredError;
+    if (!passwordValid) return this.passwordRulesError || this.passwordRequiredError;
     if (!confirmPasswordValid) return this.confirmPasswordError;
 
     return true;
@@ -943,10 +951,13 @@ export class HeaderComponent implements OnInit {
       this.duplicateCreditionals = false;
     }
 
-    if (this.isValidated() === true) {
+    // isValidated() returns true when the form is valid, else the message to show.
+    // (Before, this was inverted: valid forms were blocked with "FEHLER / true".)
+    const validation = this.isValidated();
+    if (validation !== true) {
       this.isShowErrors = false;
-      console.info('isValidated Empty ', this.isValidated())
-      this.toastr.error(this.isValidated() + '', this.errorTxt);
+      this.serverBusy = false;
+      this.toastr.error(validation, this.errorTxt);
       return;
     } else {
       this.isShowErrors = true;
@@ -1330,12 +1341,13 @@ export class HeaderComponent implements OnInit {
       this.emailVerifiedSuccessfully = translations['emailVerifiedSuccessfully'];
     });
 
-    this.translateService.get(['firstNameRequired', 'lastNameRequired', 'usernameRequired', 'emailRequiredError', 'passwordRequiredError', 'confirmPasswordError']).subscribe((translations) => {
+    this.translateService.get(['firstNameRequired', 'lastNameRequired', 'usernameRequired', 'emailRequiredError', 'passwordRequiredError', 'passwordRulesError', 'confirmPasswordError']).subscribe((translations) => {
       this.firstNameRequired = translations['firstNameRequired'];
       this.lastNameRequired = translations['lastNameRequired'];
       this.usernameRequired = translations['usernameRequired'];
       this.emailRequiredError = translations['emailRequiredError'];
       this.passwordRequiredError = translations['passwordRequiredError'];
+      this.passwordRulesError = translations['passwordRulesError'];
       this.confirmPasswordError = translations['confirmPasswordError'];
     })
 

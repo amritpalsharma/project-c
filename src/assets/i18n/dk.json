@@ -281,6 +281,7 @@
   "emailRequiredError": "Email er påkrævet.",
   "emailTakenError": "Email er allerede taget.",
   "passwordRequiredError": "Adgangskode er påkrævet.",
+  "passwordRulesError": "Adgangskoden skal være 8–64 tegn med et stort bogstav, et lille bogstav, et tal og et specialtegn.",
   "confirmPasswordLabel": "Bekræft adgangskode",
   "confirmPasswordPlaceholder": "Bekræft adgangskode",
   "confirmPasswordError": "Adgangskoderne matcher ikke.",

@@ -325,6 +325,7 @@
   "emailRequiredError": "Email é obrigatório.",
   "emailTakenError": "Email já registrado.",
   "passwordRequiredError": "Senha é obrigatória.",
+  "passwordRulesError": "A palavra-passe deve ter 8 a 64 caracteres, com uma letra maiúscula, uma minúscula, um número e um carácter especial.",
   "confirmPasswordLabel": "Confirmar Senha",
   "confirmPasswordPlaceholder": "Confirmar Senha",
   "confirmPasswordError": "Senhas não coincidem.",
