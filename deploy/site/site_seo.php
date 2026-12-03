@@ -16,7 +16,9 @@ $syEnding = substr($syBareHost, -6) === '.co.uk' ? 'co.uk' : substr(strrchr($syB
 
 // Only real SoccerYou domains get the normalised https://www. origin
 $syIsOurSite = (bool) preg_match('/^((staging|testing|testing-live)\.)?socceryou\.(ch|de|it|fr|co\.uk|es|pt|be|dk|se|al|at|org)$/', $syBareHost);
-$syOrigin = $syIsOurSite ? 'https://www.' . $syBareHost : 'https://www.socceryou.ch';
+// Live domains are normalised to https://www.<domain>; staging/testing keep their own host
+$syOrigin = !$syIsOurSite ? 'https://www.socceryou.ch'
+    : (preg_match('/^socceryou\./', $syBareHost) ? 'https://www.' . $syBareHost : 'https://' . $syBareHost);
 
 // Default language per market (matches GlobalSettingsService default languages)
 $syMarketLang = [
@@ -32,8 +34,13 @@ $syPath = '/' . ltrim(rawurldecode($syPath), '/');
 if (in_array(strtolower($syPath), ['/index.php', '/index', '/home'], true)) {
     $syPath = '/';
 }
+// One address per page: no trailing slash (the .htaccess also redirects /agb/ -> /agb)
+if ($syPath !== '/') {
+    $syPath = rtrim($syPath, '/') ?: '/';
+}
 $syIsHome = ($syPath === '/');
-$syCanonical = $syOrigin . ($syIsHome ? '/' : implode('/', array_map('rawurlencode', explode('/', $syPath))));
+$syEncodePath = fn ($p) => implode('/', array_map('rawurlencode', explode('/', $p)));
+$syCanonical = $syOrigin . ($syIsHome ? '/' : $syEncodePath($syPath));
 
 // Public page slugs per market (same as DomainSlugService; .org/.al use the English ones)
 $sySlugs = [
@@ -50,3 +57,92 @@ $sySlugs = [
     'dk'    => ['talenter', 'clubber-spejdere', 'om', 'priser', 'faq', 'impressum', 'privatlivspolitik', 'vilkaer-og-betingelser', 'kontakt'],
 ];
 $syPages = array_merge($sySlugs[$syEnding] ?? $sySlugs['co.uk'], ['news']);
+$syPageKeys = ['talent', 'clubs', 'about', 'pricing', 'faq', 'imprint', 'privacy', 'terms', 'contact'];
+$syLocalSlugs = $sySlugs[$syEnding] ?? $sySlugs['co.uk'];
+
+// Which page is this? ('home', 'news', one of $syPageKeys, or null for other pages)
+$syPageKey = null;
+$syRedirect = null;
+$sySegments = $syIsHome ? [] : explode('/', ltrim($syPath, '/'));
+if ($syIsHome) {
+    $syPageKey = 'home';
+} elseif (count($sySegments) === 1 && strtolower($sySegments[0]) === 'news') {
+    $syPageKey = 'news';
+} elseif (count($sySegments) === 1) {
+    $seg = $sySegments[0];
+    $localIndex = array_search($seg, $syLocalSlugs, true);
+    if ($localIndex !== false) {
+        $syPageKey = $syPageKeys[$localIndex];
+    } else {
+        // Another market's page name on this domain (e.g. /talanger on .ch):
+        // send it to this market's own page so each page has one address.
+        foreach ($sySlugs as $slugs) {
+            $i = array_search($seg, $slugs, true);
+            if ($i !== false) {
+                $query = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
+                $syRedirect = $syOrigin . '/' . rawurlencode($syLocalSlugs[$i]) . ($query ? '?' . $query : '');
+                break;
+            }
+        }
+    }
+}
+
+// hreflang: the same page on every market, so Google treats e.g. .ch/kontakt (de-CH)
+// and .at/kontakt (de-AT) as regional versions instead of duplicates.
+$syHreflangCodes = [
+    'co.uk' => 'en-GB', 'de' => 'de-DE', 'ch' => 'de-CH', 'fr' => 'fr-FR', 'es' => 'es-ES',
+    'pt' => 'pt-PT', 'se' => 'sv-SE', 'dk' => 'da-DK', 'it' => 'it-IT', 'be' => 'fr-BE',
+    'at' => 'de-AT', 'org' => 'en', 'al' => 'en-AL',
+];
+$syHreflangHtml = '';
+$syIsProduction = $syIsOurSite && !preg_match('/^(staging|testing|testing-live)\./', $syBareHost);
+if ($syPageKey !== null && $syIsProduction) {
+    $urlFor = function ($ending) use ($syPageKey, $sySlugs, $syPageKeys) {
+        $base = 'https://www.socceryou.' . $ending;
+        if ($syPageKey === 'home') {
+            return $base . '/';
+        }
+        if ($syPageKey === 'news') {
+            return $base . '/news';
+        }
+        $slugs = $sySlugs[$ending] ?? $sySlugs['co.uk'];
+        return $base . '/' . rawurlencode($slugs[array_search($syPageKey, $syPageKeys, true)]);
+    };
+    foreach ($syHreflangCodes as $ending => $code) {
+        $syHreflangHtml .= '<link rel="alternate" hreflang="' . $code . '" href="' . htmlspecialchars($urlFor($ending)) . '">';
+    }
+    $syHreflangHtml .= '<link rel="alternate" hreflang="x-default" href="' . htmlspecialchars($urlFor('co.uk')) . '">';
+}
+
+// <title> per page and market, e.g. "Kontakt – SoccerYou Schweiz" / "Kontakt – SoccerYou Österreich"
+$syLangOf = [
+    'ch' => 'de', 'de' => 'de', 'at' => 'de', 'fr' => 'fr', 'be' => 'fr', 'it' => 'it', 'es' => 'es',
+    'pt' => 'pt', 'dk' => 'da', 'se' => 'sv', 'co.uk' => 'en', 'org' => 'en', 'al' => 'en',
+];
+$syCountry = [
+    'ch' => 'Schweiz', 'de' => 'Deutschland', 'at' => 'Österreich', 'fr' => 'France', 'be' => 'Belgique',
+    'it' => 'Italia', 'es' => 'España', 'pt' => 'Portugal', 'dk' => 'Danmark', 'se' => 'Sverige',
+    'co.uk' => 'UK', 'org' => 'Kosovo', 'al' => 'Albania',
+];
+$syPageNames = [
+    'de' => ['talent' => 'Talente', 'clubs' => 'Clubs & Scouts', 'about' => 'Über uns', 'pricing' => 'Preise', 'faq' => 'FAQ', 'imprint' => 'Impressum', 'privacy' => 'Datenschutz', 'terms' => 'AGB', 'contact' => 'Kontakt', 'news' => 'News', 'home' => 'Fussball-Talentplattform'],
+    'en' => ['talent' => 'Talents', 'clubs' => 'Clubs & Scouts', 'about' => 'About us', 'pricing' => 'Pricing', 'faq' => 'FAQ', 'imprint' => 'Imprint', 'privacy' => 'Privacy policy', 'terms' => 'Terms & conditions', 'contact' => 'Contact', 'news' => 'News', 'home' => 'Football talent platform'],
+    'fr' => ['talent' => 'Talents', 'clubs' => 'Clubs & scouts', 'about' => 'À propos', 'pricing' => 'Tarifs', 'faq' => 'FAQ', 'imprint' => 'Mentions légales', 'privacy' => 'Politique de confidentialité', 'terms' => 'Conditions générales', 'contact' => 'Contact', 'news' => 'Actualités', 'home' => 'Plateforme de talents du football'],
+    'it' => ['talent' => 'Talenti', 'clubs' => 'Club & scout', 'about' => 'Chi siamo', 'pricing' => 'Prezzi', 'faq' => 'FAQ', 'imprint' => 'Note legali', 'privacy' => 'Informativa sulla privacy', 'terms' => 'Termini e condizioni', 'contact' => 'Contatto', 'news' => 'Notizie', 'home' => 'Piattaforma di talenti calcistici'],
+    'es' => ['talent' => 'Talentos', 'clubs' => 'Clubes y ojeadores', 'about' => 'Sobre nosotros', 'pricing' => 'Precios', 'faq' => 'Preguntas frecuentes', 'imprint' => 'Aviso legal', 'privacy' => 'Política de privacidad', 'terms' => 'Términos y condiciones', 'contact' => 'Contacto', 'news' => 'Noticias', 'home' => 'Plataforma de talentos de fútbol'],
+    'pt' => ['talent' => 'Talentos', 'clubs' => 'Clubes e olheiros', 'about' => 'Sobre nós', 'pricing' => 'Preços', 'faq' => 'Perguntas frequentes', 'imprint' => 'Ficha técnica', 'privacy' => 'Política de privacidade', 'terms' => 'Termos e condições', 'contact' => 'Contacto', 'news' => 'Notícias', 'home' => 'Plataforma de talentos de futebol'],
+    'da' => ['talent' => 'Talenter', 'clubs' => 'Klubber & spejdere', 'about' => 'Om os', 'pricing' => 'Priser', 'faq' => 'FAQ', 'imprint' => 'Impressum', 'privacy' => 'Privatlivspolitik', 'terms' => 'Vilkår og betingelser', 'contact' => 'Kontakt', 'news' => 'Nyheder', 'home' => 'Fodboldtalentplatform'],
+    'sv' => ['talent' => 'Talanger', 'clubs' => 'Klubbar & scouter', 'about' => 'Om oss', 'pricing' => 'Priser', 'faq' => 'Vanliga frågor', 'imprint' => 'Impressum', 'privacy' => 'Integritetspolicy', 'terms' => 'Allmänna villkor', 'contact' => 'Kontakt', 'news' => 'Nyheter', 'home' => 'Plattform för fotbollstalanger'],
+];
+$syNames = $syPageNames[$syLangOf[$syEnding] ?? 'en'];
+if (in_array($syEnding, ['de', 'at'], true)) {
+    $syNames['home'] = 'Fußball-Talentplattform';
+}
+$syBrand = 'SoccerYou ' . ($syCountry[$syEnding] ?? '');
+if ($syPageKey === 'home') {
+    $syTitle = $syBrand . ' | ' . $syNames['home'];
+} elseif ($syPageKey !== null) {
+    $syTitle = $syNames[$syPageKey] . ' – ' . $syBrand;
+} else {
+    $syTitle = $syBrand;   // other pages: the app sets the real title (e.g. a news headline)
+}

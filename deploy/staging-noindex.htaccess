@@ -1,0 +1,5 @@
+# Upload as ".htaccess" into ~/www/staging.socceryou.ch (it has none today).
+# Keeps the staging site out of Google; the site itself keeps working.
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

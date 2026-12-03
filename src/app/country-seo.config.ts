@@ -149,7 +149,7 @@ export const SEO_ROUTES = {
     'da-DK': 'https://www.socceryou.dk/vilkaer-og-betingelser',
     'it-IT': 'https://www.socceryou.it/termini-condizioni',
     'fr-BE': 'https://www.socceryou.be/conditions-generales',
-    'de-AT': 'https://www.socceryou.at/agbagb',
+    'de-AT': 'https://www.socceryou.at/agb',
     'en': 'https://www.socceryou.org/terms-conditions',
     'en-AL': 'https://www.socceryou.al/terms-conditions',
     'x-default': 'https://www.socceryou.co.uk/terms-conditions'
@@ -165,7 +165,7 @@ export const SEO_ROUTES = {
     'sv-SE': 'https://www.socceryou.se/kontakt',
     'da-DK': 'https://www.socceryou.dk/kontakt',
     'it-IT': 'https://www.socceryou.it/contatto',
-    'fr-BE': 'https://www.socceryou.be/conditions-generales',
+    'fr-BE': 'https://www.socceryou.be/contact',
     'de-AT': 'https://www.socceryou.at/kontakt',
     'en': 'https://www.socceryou.org/contact',
     'en-AL': 'https://www.socceryou.al/contact',

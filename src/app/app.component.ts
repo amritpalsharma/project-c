@@ -260,7 +260,8 @@ export class AppComponent implements OnInit {
     const canonical =
       this.document.location?.href;
 
-    const path = this.router.url.split('?')[0];
+    // No query/fragment and no trailing slash, so /agb/ and /agb share one canonical
+    const path = this.router.url.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
 
     // HOME
     if (
